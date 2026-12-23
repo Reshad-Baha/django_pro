@@ -7,9 +7,8 @@ def home(request):
     context = {
         # 'articles': Article.objects.all()
         'articles': Article.objects.filter(status='p'), # .order_by('-publish') برای اینکه ضرورت به این نباشد آدرینگ را در مودل ها ایجاد میکنیم.
-        'category': Category.objects.filter(status=True)
     }
-    return render('request', 'blog/home.html', context)
+    return render(request, 'blog/home.html', context)
 
 
 def detail(request, slug):
