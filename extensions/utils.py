@@ -1,12 +1,28 @@
 from . import jalali
 from django.utils import timezone
 
+def arabic_numbers_converter(mystr):
+    numbers = {
+        '0': '٠',
+        '1': '١',
+        '2': '٢',
+        '3': '٣',
+        '4': '٤',
+        '5': '٥',
+        '6': '٦',
+        '7': '٧',
+        '8': '٨',
+        '9': '٩',
+    }
+
+    for e, a in numbers.items():
+        mystr = mystr.replace(e, a)
+    return mystr
+
+
 
 def jalali_converter(time):
-    jmonths = [
-        'حمل', 'ثور', 'جوزا', 'سرطان', 'اسد', 'سنبله',
-        'میزان', 'عقرب', 'قوس', 'جدی', 'دلو', 'حوت',
-    ]
+    jmonths = ['حمل', 'ثور', 'جوزا', 'سرطان', 'اسد', 'سنبله', 'میزان', 'عقرب', 'قوس', 'جدی', 'دلو', 'حوت']
 
     time = timezone.localtime(time)
 
@@ -26,4 +42,4 @@ def jalali_converter(time):
         time.hour,
         time.minute,
     )
-    return output
+    return arabic_numbers_converter(output)

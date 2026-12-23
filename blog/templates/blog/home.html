@@ -37,6 +37,11 @@
                         <a href="#!">بها</a>
                         {{article.jpublish}}
                         </p>
+                        <nav>
+                            {% for cat in article.category.all %}
+                                <a href="#">#{{ cat.title }}</a> 
+                            {% endfor %}
+                        </nav>
                     </div>
                     <!-- Divider-->
                     <hr class="my-4" />
