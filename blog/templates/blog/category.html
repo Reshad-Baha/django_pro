@@ -1,0 +1,58 @@
+{% extends 'blog/base.html' %}
+
+{% block main %}
+
+        {% load static %}
+        {% static 'blog/assets/img/home-bg.jpg' as home_bg %}
+        <!-- Page Header-->
+        <header class="masthead" style="background-image: url('{{ home_bg }}')">
+            <div class="container position-relative px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-10 col-lg-8 col-xl-7">
+                        <div class="site-heading">
+                            <h1>{{category.title}}</h1>
+                            <h3> {{article.jpublish}} </h3>
+                            
+                            <!-- <span class="subheading">A Blog Theme by Start Bootstrap</span> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+       
+        <!-- Main Content-->
+
+        <div class="container px-4 px-lg-5">
+            <div class="row gx-4 gx-lg-5 justify-content-center">
+                <div class="col-md-10 col-lg-8 col-xl-7">
+                    <h3 class="alert alert-primary text-center">دسته بندی: {{ category.title }}</h3>
+                    {% for article in category.articles.all %}
+
+                    <!-- Post preview-->
+                    <div class="post-preview">
+                        <a href="{% url 'blog:detail' article.slug %}">  <!-- this means to article model, detail path, and see slug -->
+                            <h2 class="post-title">{{ article.title }}</h2>
+                            <h3 class="post-subtitle">{{article.description| truncatewords:30}}</h3>
+                        </a>
+                        <p class="post-meta">
+                            نوشته شده توسط:
+                        <a href="#!">بها</a>
+                        {{article.jpublish}}
+                        </p>
+                        <nav>
+                            {% for cat in article.published %}
+                                <a href="#">#{{ cat.title }}</a> 
+                            {% endfor %}
+                        </nav>
+                    </div>
+                    <!-- Divider-->
+                    <hr class="my-4" />
+
+                    {% endfor %}
+                    <!-- Pager-->
+                    <div class="d-flex justify-content-end mb-4"><a class="btn btn-primary text-uppercase" href="#!">پوست های قدیمی &larr;</a></div>
+                </div>
+            </div>
+        </div>
+
+{% endblock %}

@@ -10699,7 +10699,7 @@ header.masthead .site-heading {
 header.masthead .page-heading h1, header.masthead .page-heading .h1,
 header.masthead .site-heading h1,
 header.masthead .site-heading .h1 {
-  font-size: 3rem;
+  font-size: 40px !important;
 }
 header.masthead .page-heading .subheading,
 header.masthead .site-heading .subheading {
@@ -10774,7 +10774,7 @@ header.masthead .post-heading .meta a {
   color: #0085A1;
 }
 .post-preview > a > .post-title {
-  font-size: 1.875rem;
+  font-size: 28px;
   margin-top: 1.875rem;
   margin-bottom: 0.625rem;
 }
