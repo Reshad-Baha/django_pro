@@ -6,10 +6,13 @@ from .models import Article, Category
 # Create your views here.
 def home(request):
     article_list = Article.objects.published()
+    paginator = Paginator(article_list, 4) #در این قسمت تعیین میکنیم که چه تعداد پوست در صفحه اصلی ما نمایش داده شود.
+    page = request.GET.get('page')
+    articles = paginator.get_page(page)
     
     context = {
         # 'articles': Article.objects.all()
-        'articles': articles #filter(status='p'), # .order_by('-publish') برای اینکه ضرورت به این نباشد آدرینگ را در مودل ها ایجاد میکنیم.
+        'articles': articles, #filter(status='p'), # .order_by('-publish') برای اینکه ضرورت به این نباشد آدرینگ را در مودل ها ایجاد میکنیم.
     }
     return render(request, 'blog/home.html', context)
 
