@@ -5,26 +5,108 @@
        url('Sahel.woff2') format('woff2'),
        url('Sahel.woff') format('woff'),
        url('Sahel.ttf') format('truetype');
-  font-weight: normal;
 }
 
-
 body {
-    direction: rtl !important;
-    text-align: right;
-    font-family: "Sahel";
+	direction: rtl;
+	text-align: right;
+	font-family: "Sahel";
+	font-size: 14px;
+}
+
+h1,h2,h3,h4,h5,h6,a {
+  font-family: Sahel;
 }
 
 .navbar-nav {
     margin-left: initial !important;
     margin-right: auto;
-  }
-
-.post-meta {
-  text-align: left;
-  font-family: "Sahel";
 }
 
-.d-flex {
-  float: left !important;
+.post-meta {
+    text-align: left;
+}
+
+.pager-botton {
+    float: left !important;
+}
+
+header.masthead .site-heading h1 {
+    font-size: 40px;
+}
+
+.post-title {
+    font-size: 28px !important;
+}
+
+.post-subtitle {
+    font-size: 16px;
+}
+
+
+
+/* 1. Anchor the submenu to its parent list item */
+.navbar-nav > .nav-item {
+  position: relative;
+}
+
+/* 2. Style and hide the nested submenu by default */
+.navbar-nav .navbar-nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0; /* Aligns to the right edge for Persian/RTL layout */
+  min-width: 190px;
+  background-color: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  padding: 8px 0 !important; /* Overrides Bootstrap's py-4 */
+  z-index: 1050;
+  flex-direction: column !important; /* Stacks submenu items vertically */
+}
+
+/* 3. Open the submenu automatically on hover or keyboard focus */
+.navbar-nav > .nav-item:hover > .navbar-nav,
+.navbar-nav > .nav-item:focus-within > .navbar-nav {
+  display: flex;
+}
+
+/* 4. Style the submenu links (overrides Bootstrap's large py-lg-4 padding) */
+.navbar-nav .navbar-nav .nav-link {
+  padding: 10px 18px !important;
+  color: #212529 !important; /* Dark text for white dropdown background */
+  font-size: 0.95rem;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.navbar-nav .navbar-nav .nav-link:hover {
+  background-color: #f1f5f9;
+  color: #0d6efd !important;
+}
+
+/* 5. Support 3rd-level nested menus (flies out to the left in RTL) */
+.navbar-nav .navbar-nav .nav-item {
+  position: relative;
+}
+
+.navbar-nav .navbar-nav .navbar-nav {
+  top: 0;
+  right: 100%;
+}
+
+/* 6. Mobile responsiveness (stacks inline inside collapsed Bootstrap navbar) */
+@media (max-width: 991.98px) {
+  .navbar-nav .navbar-nav {
+    position: static;
+    box-shadow: none;
+    background-color: rgba(0, 0, 0, 0.04);
+    padding-right: 16px !important;
+  }
+}
+
+
+
+.category_date {
+    font-size: 10px;
 }

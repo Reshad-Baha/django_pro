@@ -1,8 +1,17 @@
 from django.contrib import admin
 from .models import Article, Category
 
+
+def make_published(modeladmin, request, queryset):
+    queryset.update(status="p")
+make_published.short_description = 'منتشر کردن مقالات'
+
+def make_draft(modeladmin, request, queryset):
+    queryset.update(status="d")
+make_draft.short_description = 'پیشنویس کردن مقالات'
+
 class CategoryAdmin(admin.ModelAdmin):
-    list_display = ('position', 'title', 'slug', 'status')
+    list_display = ('position', 'title', 'slug', 'parent', 'status')
     list_filter = (['status',])
     search_fields = ('title', 'slug')
     prepopulated_fields = {'slug': ('title',)}
@@ -16,6 +25,7 @@ class ArticleAdmin(admin.ModelAdmin):
     search_fields = ('title', 'description')
     prepopulated_fields = {'slug': ('title',)} #it must be a dictionary
     ordering = ['-status', '-publish']
+    actions = [make_published, make_draft]
 
 
     def category_to_str(self, obj):
